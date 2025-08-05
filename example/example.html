@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng ăn tương tác</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .room-container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .close-btn {
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .interactive-area {
+      cursor: pointer;
+      fill: transparent;
+      stroke: transparent;
+    }
+
+    .interactive-area:hover {
+      stroke: orange;
+      stroke-width: 2;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+<div class="room-container">
+  <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+    <!-- Ảnh phòng ăn -->
+    <image href="dining-room.jpg" x="0" y="0" width="1000" height="600" />
+
+    <!-- Vùng click: Ghế -->
+    <rect x="182" y="350" width="180" height="160" class="interactive-area"
+      onclick="showProduct('Giường ngủ', 'Một chiếc giường ngủ gỗ cao cấp, màu tự nhiên. Giá: 11.200.000đ')" />
+
+      <!-- Vùng click: Bàn ăn -->
+    <circle cx="310" cy="143" r="55" class="interactive-area"
+      onclick="showProduct('Bàn ăn tròn', 'Bàn gỗ tròn 6 người ngồi. Giá: 4.500.000đ')" />
+
+      <!-- Vùng click: uống nước -->
+    <circle cx="630" cy="185" r="42" class="interactive-area"
+      onclick="showProduct('Bàn uống nước tròn', 'Bàn gỗ tròn 2 người ngồi. Giá: 4.500.000đ')" />
+
+      <!-- Vùng click: Bàn ăn 6 người -->
+    <rect x="442" y="300" width="160" height="80" class="interactive-area"
+      onclick="showProduct('Bàn ăn 6 người ', 'Một chiếc bàn ăn 6 người gỗ cao cấp, màu tự nhiên. Giá: 11.200.000đ')" />
+
+    <!-- Vùng click: Bồn rửa bát và bệ bếp -->
+    <rect x="775" y="305" width="65" height="270" class="interactive-area"
+      onclick="showProduct('Bồn rửa bát và bệ bếp', 'Một bồn rửa bát và bếp từ. Giá: 8.000.000đ')" />
+
+      <!-- Vùng click: Bồn rửa bát và bệ bếp -->
+    <rect x="645" y="395" width="85" height="180" class="interactive-area"
+      onclick="showProduct('Bồn tắm', 'Một bồn tắm. Giá: 5.000.000đ')" />
+  </svg>
+</div>
+
+<!-- Modal hiển thị sản phẩm -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <h2 id="productTitle"></h2>
+    <p id="productDescription"></p>
+    <button class="close-btn" onclick="closeModal()">Đóng</button>
+  </div>
+</div>
+
+<script>
+  function showProduct(title, description) {
+    document.getElementById('productTitle').textContent = title;
+    document.getElementById('productDescription').textContent = description;
+    document.getElementById('productModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').style.display = 'none';
+  }
+
+  // Đóng modal khi click ra ngoài
+  document.getElementById('productModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
